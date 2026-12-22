@@ -1,6 +1,47 @@
 # Agent Session Tracker
 
+![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4) ![WPF / MVVM](https://img.shields.io/badge/WPF-MVVM-276DC3) ![Tests](https://img.shields.io/badge/Tests-109%20passing-2E7D32) ![Agent Trace](https://img.shields.io/badge/Agent%20Trace-JSONL%20v1-7B1FA2) ![Database](https://img.shields.io/badge/External%20DB%20Server-Zero-455A64)
+
 A local WPF application for recording AI-agent development work across projects, tasks, branches, and commits.
+
+以本機 WPF 介面追蹤 AI Agent 的專案、任務、主代理與子代理執行脈絡。
+
+## Visual showcase
+
+### 1. Project, task, and main/subagent session hierarchy
+
+Projects, tasks, and linked main-Agent / Subagent sessions in the compiled WPF application. The session grid records role, result status, parent run, conversation ID, branch, and commit metadata.
+
+![Project, task, and linked agent sessions in the compiled WPF application](docs/assets/workspace-sessions.png)
+
+### 2. Explicit Agent Trace JSONL v1 import preview
+
+Before modifying local data, the user selects a JSONL trace file and reviews every parsed action and linked run in the preview panel, then explicitly confirms Merge/Upsert.
+
+![Agent Trace import preview in the compiled WPF application](docs/assets/trace-import-preview.png)
+
+## How a development trace becomes a session
+
+```mermaid
+flowchart LR
+    A[Codex hook events] --> B[Local Agent Trace JSONL v1]
+    B --> C[User selects file and previews events]
+    C --> D[Explicit confirmation]
+    D --> E[Idempotent Merge/Upsert]
+    E --> F[Local JSON persistence]
+    F --> G[WPF project / task / session hierarchy]
+```
+
+## Portfolio story
+
+```mermaid
+flowchart LR
+    A[TradingPractice<br/>Practice and iterate] --> C[AgentSessionTracker<br/>Trace agent work]
+    B[MarketReplayLab<br/>Replay and inspect] --> C
+    C --> D[Review tasks, runs, outcomes,<br/>branches, and commits]
+    D --> A
+    D --> B
+```
 
 It can restore or export a complete JSON Backup, preview and import Git History from another read-only local repository, and Merge/Upsert Agent Trace JSONL v1 events after explicit confirmation. Agent Trace maps a project identity to a Project, a task identity to a Task, and each main-Agent or Subagent run to a separate Session linked by `ParentRunId` and `ConversationId`.
 
