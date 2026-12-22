@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9ECDBE28-667D-4E87-A00B-3B46BCC813B0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AgentSessionTracker.Tests</RootNamespace>
+    <AssemblyName>AgentSessionTracker.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AgentTraceHookEmitterTests.cs" />
+    <Compile Include="AgentTraceContractTests.cs" />
+    <Compile Include="AgentTraceImportServiceTests.cs" />
+    <Compile Include="AgentTraceImportWorkflowTests.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="GitRepositoryImportTests.cs" />
+    <Compile Include="JsonAgentSessionRepositoryTests.cs" />
+    <Compile Include="JsonImportExportWorkflowTests.cs" />
+    <Compile Include="MainWindowViewModelTests.cs" />
+    <Compile Include="MainWindowBindingTests.cs" />
+    <Compile Include="SessionManagementViewModelTests.cs" />
+    <Compile Include="SmokeTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AgentSessionTracker.Core\AgentSessionTracker.Core.csproj">
+      <Project>{1D496F22-9657-40BD-B122-D3EC1F9D9C0A}</Project>
+      <Name>AgentSessionTracker.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AgentSessionTracker.Wpf\AgentSessionTracker.Wpf.csproj">
+      <Project>{F5865A77-28C8-46A2-8527-E7A93182AD4C}</Project>
+      <Name>AgentSessionTracker.Wpf</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
